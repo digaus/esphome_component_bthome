@@ -4,6 +4,8 @@
  Author: Attila Farago
  */
 
+#include <cstdio>
+
 #include "esphome/core/component.h"
 #include "esphome/components/sensor/sensor.h"
 
@@ -109,8 +111,12 @@ namespace esphome
       {
         // log incoming packet
         std::string serviceData = "";
+        char hex_buf[4];  // "XX " + '\0'
         for (auto i = 0; i < payload_length; i++)
-          serviceData += str_snprintf("%02X ", 3, payload_data[i]);
+        {
+          snprintf(hex_buf, sizeof(hex_buf), "%02X ", payload_data[i]);
+          serviceData += hex_buf;
+        }
         ESP_LOGD(TAG, "DATA received - %s = %s", bthome_base::addr64_to_str(address).c_str(), serviceData.c_str());
       }
 #endif // ESPHOME_LOG_LEVEL_DEBUG
